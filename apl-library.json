@@ -1,0 +1,20 @@
+{
+  "name": "marshmallow",
+  "package": "marshmallow",
+  "version": "1.0.0",
+  "title": "مكتبة marshmallow — تسلسل وتحقق الكائنات للغة APL",
+  "description": "تسلسل وتحقق الكائنات. كلمات عربية للغة APL تلف حزمة marshmallow.",
+  "entry": "marshmallow_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [
+    "marshmallow"
+  ],
+  "libraries": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "marshmallow"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-marshmallow"
+}
