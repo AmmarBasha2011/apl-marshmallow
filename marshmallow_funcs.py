@@ -1,6 +1,6 @@
 """مولّد تلقائياً — مكتبة marshmallow لـ APL.
 
-تسلسل وتحقق الكائنات.
+مكتبة marshmallow — تسلسل وتحقق الكائنات للغة APL.
 
 كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية marshmallow، وتُرجم كل اسم إلى مسار
 Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
@@ -9,6 +9,14 @@ Python كامل. كل عنصر يشير إلى كائن Python حقيقي في �
 import re
 
 MARSHMALLOW_FUNCS = {
+    "مارشمالو_أساس_ستشيما_ABC": "marshmallow.base.SchemaABC",
+    "مارشمالو_أساس_ستشيما_ABC_حمّل": "marshmallow.base.SchemaABC.load",
+    "مارشمالو_أساس_ستشيما_ABC_دومبس": "marshmallow.base.SchemaABC.dumps",
+    "مارشمالو_أساس_ستشيما_ABC_فرّغ": "marshmallow.base.SchemaABC.dump",
+    "مارشمالو_أساس_ستشيما_ABC_لودس": "marshmallow.base.SchemaABC.loads",
+    "مارشمالو_أساس_فيلد_ABC": "marshmallow.base.FieldABC",
+    "مارشمالو_أساس_فيلد_ABC_ديسيرياليز": "marshmallow.base.FieldABC.deserialize",
+    "مارشمالو_أساس_فيلد_ABC_سيرياليز": "marshmallow.base.FieldABC.serialize",
     "مارشمالو_أنواع_ريندير_مودول": "marshmallow.types.RenderModule",
     "مارشمالو_أنواع_ريندير_مودول_دومبس": "marshmallow.types.RenderModule.dumps",
     "مارشمالو_أنواع_ريندير_مودول_لودس": "marshmallow.types.RenderModule.loads",
@@ -76,6 +84,7 @@ MARSHMALLOW_FUNCS = {
     "مارشمالو_فيلدس_فيلد_جلب_قيمة": "marshmallow.fields.Field.get_value",
     "مارشمالو_فيلدس_فيلد_ديسيرياليز": "marshmallow.fields.Field.deserialize",
     "مارشمالو_فيلدس_فيلد_سيرياليز": "marshmallow.fields.Field.serialize",
+    "مارشمالو_فيلدس_فيلد_فيل": "marshmallow.fields.Field.fail",
     "مارشمالو_فيلدس_فيلد_ماك_خطأ": "marshmallow.fields.Field.make_error",
     "مارشمالو_فيلدس_قائمة": "marshmallow.fields.List",
     "مارشمالو_فيلدس_قاموس": "marshmallow.fields.Dict",
@@ -89,33 +98,50 @@ MARSHMALLOW_FUNCS = {
     "مارشمالو_فيلدس_وقت": "marshmallow.fields.Time",
     "مارشمالو_فيلدس_يميل": "marshmallow.fields.Email",
     "مارشمالو_فيلدس_ينتيجير": "marshmallow.fields.Integer",
+    "مارشمالو_فيلدس_ينفيريد": "marshmallow.fields.Inferred",
     "مارشمالو_فيلدس_ينوم": "marshmallow.fields.Enum",
     "مارشمالو_كلاس_ريجيستري_جلب_كلاس": "marshmallow.class_registry.get_class",
     "مارشمالو_كلاس_ريجيستري_ريجيستير": "marshmallow.class_registry.register",
+    "مارشمالو_وارنينجس_تشانجيد_ين_مارشمالو_4_وارنينج": "marshmallow.warnings.ChangedInMarshmallow4Warning",
+    "مارشمالو_وارنينجس_ريموفيد_ين_مارشمالو_4_وارنينج": "marshmallow.warnings.RemovedInMarshmallow4Warning",
+    "مارشمالو_وارنينجس_مارشمالو_4_وارنينج": "marshmallow.warnings.Marshmallow4Warning",
+    "مارشمالو_وتيلس_إلى_يسو_تاريخ": "marshmallow.utils.to_iso_date",
+    "مارشمالو_وتيلس_إلى_يسو_وقت": "marshmallow.utils.to_iso_time",
+    "مارشمالو_وتيلس_برينت": "marshmallow.utils.pprint",
     "مارشمالو_وتيلس_بلوك": "marshmallow.utils.pluck",
     "مارشمالو_وتيلس_تيميستامب": "marshmallow.utils.timestamp",
     "مارشمالو_وتيلس_تيميستامب_مس": "marshmallow.utils.timestamp_ms",
+    "مارشمالو_وتيلس_جلب_ثابت_تيميزون": "marshmallow.utils.get_fixed_timezone",
+    "مارشمالو_وتيلس_جلب_فونك_ارجس": "marshmallow.utils.get_func_args",
     "مارشمالو_وتيلس_جلب_قيمة": "marshmallow.utils.get_value",
+    "مارشمالو_وتيلس_رفكفورمات": "marshmallow.utils.rfcformat",
+    "مارشمالو_وتيلس_ريسولف_فيلد_ينستانك": "marshmallow.utils.resolve_field_instance",
     "مارشمالو_وتيلس_ضبط_قيمة": "marshmallow.utils.set_value",
+    "مارشمالو_وتيلس_فاليدات_ونكنون_باراميتير_قيمة": "marshmallow.utils.validate_unknown_parameter_value",
     "مارشمالو_وتيلس_فرق_زمني_إلى_ميكروسيكوندس": "marshmallow.utils.timedelta_to_microseconds",
     "مارشمالو_وتيلس_فروم_تيميستامب": "marshmallow.utils.from_timestamp",
     "مارشمالو_وتيلس_فروم_تيميستامب_مس": "marshmallow.utils.from_timestamp_ms",
+    "مارشمالو_وتيلس_فروم_رفك": "marshmallow.utils.from_rfc",
+    "مارشمالو_وتيلس_فروم_يسو_تاريخ": "marshmallow.utils.from_iso_date",
+    "مارشمالو_وتيلس_فروم_يسو_تاريخ_ووقت": "marshmallow.utils.from_iso_datetime",
+    "مارشمالو_وتيلس_فروم_يسو_وقت": "marshmallow.utils.from_iso_time",
     "مارشمالو_وتيلس_كالابل_ور_ريس": "marshmallow.utils.callable_or_raise",
     "مارشمالو_وتيلس_هل_اوار": "marshmallow.utils.is_aware",
-    "مارشمالو_وتيلس_هل_تسلسل_بوت_نوت_نص": "marshmallow.utils.is_sequence_but_not_string",
     "مارشمالو_وتيلس_هل_جينيراتور": "marshmallow.utils.is_generator",
     "مارشمالو_وتيلس_هل_كوليكتيون": "marshmallow.utils.is_collection",
+    "مارشمالو_وتيلس_هل_كيد_صف": "marshmallow.utils.is_keyed_tuple",
     "مارشمالو_وتيلس_هل_يتيرابل_بوت_نوت_نص": "marshmallow.utils.is_iterable_but_not_string",
+    "مارشمالو_وتيلس_هل_ينستانك_ور_سوبكلاس": "marshmallow.utils.is_instance_or_subclass",
+    "مارشمالو_وتيلس_يسوفورمات": "marshmallow.utils.isoformat",
     "مارشمالو_وتيلس_ينسور_نص_نوع": "marshmallow.utils.ensure_text_type",
     "مارشمالو_ورديريدسيت_ورديريد_ضبط": "marshmallow.orderedset.OrderedSet",
     "مارشمالو_ورديريدسيت_ورديريد_ضبط_أضف": "marshmallow.orderedset.OrderedSet.add",
     "مارشمالو_ورديريدسيت_ورديريد_ضبط_اسحب": "marshmallow.orderedset.OrderedSet.pop",
     "مارشمالو_ورديريدسيت_ورديريد_ضبط_تجاهل": "marshmallow.orderedset.OrderedSet.discard",
-    "مارشمالو_يكسبيريمينتال_كونتيكست_كونتيكست": "marshmallow.experimental.context.Context",
-    "مارشمالو_يكسبيريمينتال_كونتيكست_كونتيكست_جلب": "marshmallow.experimental.context.Context.get",
     "مارشمالو_يكسيبتيونس_ريجيستري_خطأ": "marshmallow.exceptions.RegistryError",
     "مارشمالو_يكسيبتيونس_فاليداتيون_خطأ": "marshmallow.exceptions.ValidationError",
     "مارشمالو_يكسيبتيونس_فاليداتيون_خطأ_نورماليزيد_ميساجيس": "marshmallow.exceptions.ValidationError.normalized_messages",
+    "مارشمالو_يكسيبتيونس_فيلد_ينستانك_ريسولوتيون_خطأ": "marshmallow.exceptions.FieldInstanceResolutionError",
     "مارشمالو_يكسيبتيونس_مارشمالو_خطأ": "marshmallow.exceptions.MarshmallowError",
     "مارشمالو_يكسيبتيونس_نص_نوت_كوليكتيون_خطأ": "marshmallow.exceptions.StringNotCollectionError",
 }
@@ -159,18 +185,18 @@ MARSHMALLOW_CONSTS = {
     "مارشمالو_فيلدس_وقت_OBJ_TYPE": "marshmallow.fields.Time.OBJ_TYPE",
     "مارشمالو_فيلدس_وقت_افتراضي_فورمات": "marshmallow.fields.Time.DEFAULT_FORMAT",
     "مارشمالو_فيلدس_وقت_ستشيما_OPTS_VAR_NAME": "marshmallow.fields.Time.SCHEMA_OPTS_VAR_NAME",
-    "مارشمالو_كونستانتس_RAISE": "marshmallow.constants.RAISE",
-    "مارشمالو_كونستانتس_استثناء": "marshmallow.constants.EXCLUDE",
-    "مارشمالو_كونستانتس_تضمين": "marshmallow.constants.INCLUDE",
+    "مارشمالو_وتيلس_RAISE": "marshmallow.utils.RAISE",
+    "مارشمالو_وتيلس_استثناء": "marshmallow.utils.EXCLUDE",
+    "مارشمالو_وتيلس_تضمين": "marshmallow.utils.INCLUDE",
     "مارشمالو_يكسيبتيونس_ستشيما": "marshmallow.exceptions.SCHEMA",
 }
 
-IMPORT_MODULES = ['marshmallow', 'marshmallow.class_registry', 'marshmallow.constants', 'marshmallow.decorators', 'marshmallow.error_store', 'marshmallow.exceptions', 'marshmallow.experimental.context', 'marshmallow.fields', 'marshmallow.orderedset', 'marshmallow.schema', 'marshmallow.types', 'marshmallow.utils', 'marshmallow.validate']
+IMPORT_MODULES = ['marshmallow', 'marshmallow.base', 'marshmallow.class_registry', 'marshmallow.decorators', 'marshmallow.error_store', 'marshmallow.exceptions', 'marshmallow.fields', 'marshmallow.orderedset', 'marshmallow.schema', 'marshmallow.types', 'marshmallow.utils', 'marshmallow.validate', 'marshmallow.warnings']
 IMPORT_CHECK = r"(?<![\w.])(?:marshmallow)\."
 IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
 
 MARSHMALLOW_HELP = [
-    "# marshmallow - تسلسل وتحقق الكائنات",
+    "# marshmallow - مكتبة marshmallow — تسلسل وتحقق الكائنات للغة APL",
 ]
 
 _MARSHMALLOW_TOKEN = re.compile(
